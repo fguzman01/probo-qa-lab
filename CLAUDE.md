@@ -63,21 +63,28 @@ Detalle en `docs/arquitectura/pipeline.md`.
 - Tablero: GitHub Projects ([Probo](https://github.com/users/fguzman01/projects/1))
 
 ## Estado actual
-- **Sprint:** 1 (desde 2026-10-02) · Sprint 0 cerrado
-- **Siguiente paso:** Prisma + migraciones + seed de usuarios, luego HU-001. Ver `docs/sprints/sprint-01.md`
+> Actualizado: 2026-12-16. Verificar con `git log`, `gh pr list` y `gh issue list` antes de asumirlo.
 
-> Actualizar esta sección al cerrar cada sprint.
+- **Sprint:** 1 (desde 2026-10-02) · Sprint 0 cerrado
+- **Hecho:** Prisma + migraciones + seed · HU-001 desarrollada (login, `/me`, sesión con expiración; faltan casos y tests E2E) · HU-003 **Ready** (análisis + decisiones del PO) · agente `qa-analista` en uso
+- **En revisión:** PR #33, agente `disenador-casos` (skills `disenar-casos`, `escribir-gherkin` + vista HTML de casos)
+- **Siguiente paso:** mergear #33 → `disenador-casos` sobre HU-003 (Felipe cura en la PR) → desarrollar HU-003 (incluye `DELETE /api/stories/:id`) y HU-004 → casos de HU-001 → HU-002 (falta el logout)
+- Detalle por HU en `README.md` (Estado actual) y `docs/sprints/sprint-01.md`
+
+> Actualizar esta sección cuando cambie el foco y al cerrar cada sprint (junto con el "Estado actual" del `README.md`).
 
 ## Dónde está cada cosa
+- Mapa del proyecto (para orientarse rápido): `README.md`
 - HUs: `docs/historias/HU-XXX.md` (el issue del tablero enlaza al archivo)
+- Análisis de HUs (`qa-analista`): `docs/testing/analisis/HU-XXX.md`, con la sección "Decisiones del PO"
 - Diseños del sistema: `docs/arquitectura/` (`modelo-datos.md`, `api.md`, `ia.md`, `pipeline.md`)
 - Diseño UI: [Probo UI](https://claude.ai/artifact/Pe7F1K5x7XrggbH8wmc8fJ) (artifact de diseño; cada HU enlaza su pantalla)
-- Casos de prueba: `docs/testing/casos/HU-XXX.md`
+- Casos de prueba (`disenador-casos`): `docs/testing/casos/HU-XXX.md` (fuente de verdad) + `HU-XXX.html` (vista generada)
 - Historial de testing: `docs/sprints/sprint-XX.md` (resultados, bugs, retro)
 - Skills: `.claude/skills/<nombre>/SKILL.md`
 - Agentes: `.claude/agents/<nombre>.md`
 
 ## Convenciones
-- Ramas: `feature/<issue>-descripcion`, `fix/<issue>-descripcion`, `test/<issue>-descripcion`
+- Ramas: `feature/<issue>-descripcion`, `fix/<issue>-descripcion`, `test/<issue>-descripcion`, `docs/<issue>-descripcion`
 - Commits en español: `tipo: descripción` (ej. `feat: generar casos desde HU`)
-- Todo PR referencia su issue (`Closes #12`).
+- Todo PR referencia su issue: `Closes #12` si lo completa, `Refs #12` si es un paso intermedio (ej. el análisis de una HU).
