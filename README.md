@@ -167,7 +167,7 @@ probo-qa-lab/
 4. Casos de HU-001 con el mismo agente, y HU-002.
 
 **Cosas a saber:**
-- La sección "Estado actual" de `CLAUDE.md` está desactualizada (dice "siguiente: Prisma + seed"). Vale la de este README.
+- El "Estado actual" de este README y el de `CLAUDE.md` se actualizan juntos, cuando cambia el foco y al cerrar cada sprint.
 - Los issues de las HUs siguen abiertos aunque la HU esté desarrollada: se cierran cuando cumplen la Definition of Done (casos, tests, prod).
 
 ---
