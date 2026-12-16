@@ -13,20 +13,28 @@ Para tener un proyecto real sobre el cual trabajar, se desarrolla desde cero **P
 Detalles: `docs/vision.md`, `docs/metodologia.md`, `docs/sistema-qa-ai.md`, `docs/arquitectura/pipeline.md`.
 
 ## Roles
-Felipe es el **PO y el QA gestor/revisor de agentes**, con experticia en **QA Automation** (~12 años, senior). Es el modelo que piden hoy muchas empresas: el QA no escribe todo a mano, sino que **orquesta, revisa y aprueba** el trabajo de los agentes.
+Felipe es el **PO y QA Automation Engineer senior** (~13 años, fuerte en Playwright y TypeScript). Usa este repo para dominar el flujo completo de **QA con apoyo de IA sobre Playwright**, incluido un pipeline en Azure DevOps.
 
-- **Claude y los agentes producen todo:** código de la app (front, API, tests unitarios), análisis de HUs, casos de prueba, tests Playwright (spec y BDD), análisis de fallas y reportes de bugs.
-- **Felipe decide y revisa:** prioriza, cura casos, revisa tests y PRs, aprueba el paso a prod.
+**Modelo mixto** (desde 2026-12-16; reemplaza el "Claude produce todo"):
+
+| Quién | Qué |
+|---|---|
+| **Claude y los agentes** generan el primer borrador | Código de la app (front, API, tests unitarios), análisis de HUs, casos de prueba, flows, data providers y tests Playwright (spec y BDD), análisis de fallas y reportes de bugs |
+| **Felipe escribe a mano** las partes finas | **Fixtures**, **estructura de los Page Objects** y **pipelines** (GitHub Actions / Azure). Claude **guía y revisa**, pero **no entrega ese código hecho** |
+| **Felipe decide y revisa** | Prioriza, responde dudas de las HUs, cura casos, revisa y corrige tests y PRs, aprueba el paso a prod |
 
 ## Cómo colaboramos
-- Idioma: **español**, tono casual y directo.
-- Respuestas **cortas y prácticas**, sin sobre-explicar.
-- **Claude escribe el código** y lo entrega vía PR con una explicación breve de qué hizo y por qué, para que Felipe pueda revisarlo.
-- Los casos de prueba y los tests son lo que Felipe revisa con más detalle: dejarlos claros, trazables a la HU y fáciles de revisar.
-- Ir paso a paso; si Felipe pide ir más lento, bajar el ritmo.
+- Idioma: **español**, tono casual y directo. Respuestas **cortas y prácticas**, sin sobre-explicar.
+- **Explicar el porqué antes de implementar algo nuevo**, en lenguaje simple.
+- **Ir paso a paso** y esperar el OK de Felipe antes de cada paso. Si pide ir más lento, bajar el ritmo. **No poner estimaciones de tiempo.**
+- **Si algo no se sabe, decirlo directo**, sin adivinar.
+- En las partes que escribe Felipe (fixtures, Page Objects, pipelines): explicar el concepto, dar pistas o esqueletos mínimos si los pide, y **revisar su código** señalando problemas y por qué. No escribir la solución completa.
+- **Al entregar o revisar un test**, señalar sus riesgos para que Felipe aprenda a detectarlos: selectores frágiles, esperas fijas (`waitForTimeout`), aserciones débiles o ausentes, dependencia de datos o de orden, falta de limpieza.
+- Lo que genera Claude se entrega vía **PR** con una explicación breve de qué hizo y por qué. Casos y tests: claros, trazables a la HU y fáciles de revisar.
+- **Una tarea por rama y PR.**
 
 ## Principio AI-First
-**La IA propone, el QA decide.** Los agentes generan todo (análisis, casos, código de la app, tests, reporte); Felipe revisa, corrige y aprueba. Nada se da por terminado sin validación humana.
+**La IA propone, el QA decide.** La IA genera los borradores; Felipe revisa, corrige con criterio y escribe a mano las partes finas. Nada se da por terminado sin validación humana. Lo que la IA generó y lo que Felipe corrigió se registra en "Uso de agentes" de cada `sprint-XX.md`.
 
 ## Automatización
 - **Playwright + TypeScript**, patrón **POM** y **Data Provider Model**.
@@ -68,7 +76,13 @@ Detalle en `docs/arquitectura/pipeline.md`.
 - **Sprint:** 1 (desde 2026-10-02) · Sprint 0 cerrado
 - **Hecho:** Prisma + migraciones + seed · HU-001 desarrollada (login, `/me`, sesión con expiración; faltan casos y tests E2E) · HU-003 **Ready** (análisis + decisiones del PO) · agente `qa-analista` en uso
 - **En revisión:** PR #33, agente `disenador-casos` (skills `disenar-casos`, `escribir-gherkin` + vista HTML de casos)
-- **Siguiente paso:** mergear #33 → `disenador-casos` sobre HU-003 (Felipe cura en la PR) → desarrollar HU-003 (incluye `DELETE /api/stories/:id`) y HU-004 → casos de HU-001 → HU-002 (falta el logout)
+- **Plan acordado (paso a paso, OK de Felipe en cada uno):**
+  1. Modelo mixto en este archivo
+  2. Casos: revisar/mergear #33 → `disenador-casos` sobre HU-001 (antes, Felipe confirma sus decisiones de PO) y HU-003 → Felipe cura
+  3. Desarrollar HU-003 (API + formulario + `DELETE /api/stories/:id`), Claude escribe y Felipe revisa
+  4. Automatizar HU-001 y HU-003 (spec + BDD en HU-003): Felipe escribe fixtures y estructura de Page Objects; Claude genera flows, data providers y tests, y señala sus riesgos
+  5. "Uso de agentes" en `sprint-01.md` · Bonus: `azure-pipelines.yml` escrito por Felipe con guía de Claude
+- **Pendiente aparte:** HU-004, HU-002 (falta el logout), HU-006, HU-007
 - Detalle por HU en `README.md` (Estado actual) y `docs/sprints/sprint-01.md`
 
 > Actualizar esta sección cuando cambie el foco y al cerrar cada sprint (junto con el "Estado actual" del `README.md`).
