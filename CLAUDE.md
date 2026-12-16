@@ -19,8 +19,8 @@ Felipe es el **PO y QA Automation Engineer senior** (~13 años, fuerte en Playwr
 
 | Quién | Qué |
 |---|---|
-| **Claude y los agentes** generan el primer borrador | Código de la app (front, API, tests unitarios), análisis de HUs, casos de prueba, flows, data providers y tests Playwright (spec y BDD), análisis de fallas y reportes de bugs |
-| **Felipe escribe a mano** las partes finas | **Fixtures**, **estructura de los Page Objects** y **pipelines** (GitHub Actions / Azure). Claude **guía y revisa**, pero **no entrega ese código hecho** |
+| **Claude y los agentes** generan el primer borrador | Código de la app (front, API, tests unitarios), análisis de HUs, casos de prueba, **fixtures**, flows, data providers y tests Playwright (spec y BDD), análisis de fallas y reportes de bugs. Los fixtures se entregan explicados (qué preparan, qué limpian y por qué), porque Felipe los revisa con especial detalle |
+| **Felipe escribe a mano** las partes finas | **Estructura de los Page Objects** y **pipelines** (GitHub Actions / Azure). Claude **guía y revisa**, pero **no entrega ese código hecho** |
 | **Felipe decide y revisa** | Prioriza, responde dudas de las HUs, cura casos, revisa y corrige tests y PRs, aprueba el paso a prod |
 
 ## Cómo colaboramos
@@ -28,7 +28,7 @@ Felipe es el **PO y QA Automation Engineer senior** (~13 años, fuerte en Playwr
 - **Explicar el porqué antes de implementar algo nuevo**, en lenguaje simple.
 - **Ir paso a paso** y esperar el OK de Felipe antes de cada paso. Si pide ir más lento, bajar el ritmo. **No poner estimaciones de tiempo.**
 - **Si algo no se sabe, decirlo directo**, sin adivinar.
-- En las partes que escribe Felipe (fixtures, Page Objects, pipelines): explicar el concepto, dar pistas o esqueletos mínimos si los pide, y **revisar su código** señalando problemas y por qué. No escribir la solución completa.
+- En las partes que escribe Felipe (Page Objects, pipelines): explicar el concepto, dar pistas o esqueletos mínimos si los pide, y **revisar su código** señalando problemas y por qué. No escribir la solución completa.
 - **Al entregar o revisar un test**, señalar sus riesgos para que Felipe aprenda a detectarlos: selectores frágiles, esperas fijas (`waitForTimeout`), aserciones débiles o ausentes, dependencia de datos o de orden, falta de limpieza.
 - Lo que genera Claude se entrega vía **PR** con una explicación breve de qué hizo y por qué. Casos y tests: claros, trazables a la HU y fáciles de revisar.
 - **Una tarea por rama y PR.**
@@ -80,7 +80,7 @@ Detalle en `docs/arquitectura/pipeline.md`.
   1. Modelo mixto en este archivo
   2. Casos: revisar/mergear #33 → `disenador-casos` sobre HU-001 (antes, Felipe confirma sus decisiones de PO) y HU-003 → Felipe cura
   3. Desarrollar HU-003 (API + formulario + `DELETE /api/stories/:id`), Claude escribe y Felipe revisa
-  4. Automatizar HU-001 y HU-003 (spec + BDD en HU-003): Felipe escribe fixtures y estructura de Page Objects; Claude genera flows, data providers y tests, y señala sus riesgos
+  4. Automatizar HU-001 y HU-003 (spec + BDD en HU-003): Felipe escribe la estructura de los Page Objects; Claude genera fixtures, flows, data providers y tests, y señala sus riesgos; Felipe revisa
   5. "Uso de agentes" en `sprint-01.md` · Bonus: `azure-pipelines.yml` escrito por Felipe con guía de Claude
 - **Pendiente aparte:** HU-004, HU-002 (falta el logout), HU-006, HU-007
 - Detalle por HU en `README.md` (Estado actual) y `docs/sprints/sprint-01.md`
